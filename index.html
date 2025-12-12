@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spa de Mascotas - Gestión</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header id="navbar" class="oculto">
+        <div class="nav-container">
+            <div class="logo">🐾 Spa Mascotas</div>
+            <nav>
+                <button onclick="navegar('registro')" class="nav-btn">Registro</button>
+                <button onclick="navegar('agenda')" class="nav-btn">Agenda</button>
+                <button onclick="navegar('carrito')" class="nav-btn">Tienda & Carrito</button>
+                <button onclick="cerrarSesion()" class="logout-btn">Cerrar Sesión</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="login-section">
+            <div class="login-card">
+                <h2>SPA DE MASCOTAS</h2>
+                
+                <div class="tabs">
+                    <button id="tab-login" class="tab-btn active" onclick="cambiarPestana('login')">INICIAR SESIÓN</button>
+                    <button id="tab-registro" class="tab-btn" onclick="cambiarPestana('registroUsuario')">CREAR CUENTA</button>
+                </div>
+
+                <div id="login-tab-content" class="tab-content active">
+                    <form id="form-login">
+                        <div class="form-group">
+                            <label>Usuario</label>
+                            <input type="text" id="login-usuario" placeholder="admin" required autocomplete="off">
+                        </div>
+                        <div class="form-group">
+                            <label>Contraseña</label>
+                            <div class="password-toggle">
+                                <input 
+                                    type="password" 
+                                    id="login-pass" 
+                                    placeholder="••••••••" 
+                                    required 
+                                    autocomplete="off"
+                                    readonly
+                                    onfocus="this.removeAttribute('readonly');">
+                                <span class="toggle-icon" onclick="togglePasswordVisibility('login-pass', this)">👁️</span>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary full-width">Iniciar Sesión</button>
+                        <p id="login-error" class="error-msg oculto">Usuario o contraseña incorrectos.</p>
+                    </form>
+                </div>
+
+                <div id="registroUsuario-tab-content" class="tab-content oculto">
+                    <form id="form-registro-usuario">
+                        <div class="form-group">
+                            <label>Usuario (4-20 caracteres alfanuméricos)</label>
+                            <input type="text" id="registro-usuario" required autocomplete="off">
+                            <p id="error-registro-usuario" class="error-msg oculto"></p>
+                        </div>
+                        <div class="form-group">
+                            <label>Contraseña (Mín. 8 caracteres)</label>
+                            <div class="password-toggle">
+                                <input 
+                                    type="password" 
+                                    id="registro-pass" 
+                                    required 
+                                    autocomplete="off"
+                                    readonly
+                                    onfocus="this.removeAttribute('readonly');">
+                                <span class="toggle-icon" onclick="togglePasswordVisibility('registro-pass', this)">👁️</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Confirmar Contraseña</label>
+                            <div class="password-toggle">
+                                <input 
+                                    type="password" 
+                                    id="registro-confirm-pass" 
+                                    required 
+                                    autocomplete="off"
+                                    readonly
+                                    onfocus="this.removeAttribute('readonly');">
+                                <span class="toggle-icon" onclick="togglePasswordVisibility('registro-confirm-pass', this)">👁️</span>
+                            </div>
+                        </div>
+                        
+                        <div class="password-requirements">
+                            Requisitos:
+                            <ul>
+                                <li>Mínimo 8 caracteres.</li>
+                                <li>Al menos una mayúscula.</li>
+                                <li>Al menos un número.</li>
+                                <li>Al menos un carácter especial: `@ $ ! % * ? & #`.</li>
+                            </ul>
+                        </div>
+                        <p id="error-registro-general" class="error-msg oculto"></p>
+                        <button type="submit" class="btn-secondary full-width">Crear Cuenta</button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="registro-section" class="oculto">
+            <h2>Gestión de Registros</h2>
+            <div class="grid-2-col">
+                <div class="card">
+                    <h3>👤 Registrar Dueño</h3>
+                    <form id="form-dueno">
+                        <input type="text" id="dueno-nombre" placeholder="Nombre Completo" required>
+                        <input type="tel" id="dueno-telefono" placeholder="Teléfono" required>
+                        <input type="email" id="dueno-correo" placeholder="Correo Electrónico" required>
+                        <button type="submit" class="btn-secondary">Registrar Dueño</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3>🐕 Registrar Mascota</h3>
+                    <form id="form-mascota">
+                        <input type="text" id="mascota-nombre" placeholder="Nombre de la Mascota" required>
+                        <select id="mascota-especie" required>
+                            <option value="">Seleccione Especie</option>
+                            <option value="Perro">Perro</option>
+                            <option value="Gato">Gato</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                        <input type="text" id="mascota-raza" placeholder="Raza" required>
+                        <select id="mascota-dueno" required>
+                            <option value="">Seleccione Dueño</option>
+                        </select>
+                        <button type="submit" class="btn-secondary">Registrar Mascota</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="data-preview">
+                <h3>Últimos Registros</h3>
+                <div class="grid-2-col">
+                    <div id="lista-duenos" class="lista-simple"></div>
+                    <div id="lista-mascotas" class="lista-simple"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="agenda-section" class="oculto">
+            <h2>Agenda de Servicios</h2>
+            <div class="card">
+                <form id="form-agenda" class="form-inline">
+                    <select id="agenda-mascota" required>
+                        <option value="">Seleccionar Mascota</option>
+                    </select>
+                    <select id="agenda-servicio" required>
+                        <option value="Baño">Baño</option>
+                        <option value="Corte de Pelo">Corte de Pelo</option>
+                        <option value="Spa Completo">Spa Completo</option>
+                        <option value="Consulta Veterinaria">Consulta Veterinaria</option>
+                    </select>
+                    <input type="date" id="agenda-fecha" required>
+                    <input type="time" id="agenda-hora" required>
+                    <button type="submit" class="btn-primary">Agendar Cita</button>
+                </form>
+            </div>
+
+            <div class="table-container">
+                <h3>Citas Programadas</h3>
+                <table id="tabla-citas">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Hora</th>
+                            <th>Mascota</th>
+                            <th>Servicio</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="carrito-section" class="oculto">
+            <h2>Tienda y Servicios</h2>
+            
+            <div class="shop-layout">
+                <div class="catalogo-container">
+                    <h3>Catálogo</h3>
+                    <div id="catalogo-grid" class="productos-grid">
+                    </div>
+                </div>
+
+                <div class="carrito-container">
+                    <div class="carrito-sticky">
+                        <h3>🛒 Tu Carrito</h3>
+                        <div id="items-carrito" class="carrito-items">
+                            <p class="empty-msg">El carrito está vacío</p>
+                        </div>
+                        <div class="carrito-footer">
+                            <div class="total">Total: $<span id="carrito-total">0</span></div>
+                            <button onclick="finalizarCompra()" class="btn-primary full-width">Finalizar Compra</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
