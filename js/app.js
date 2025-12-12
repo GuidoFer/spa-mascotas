@@ -281,7 +281,10 @@ function cambiarPestana(pestana) {
     const tabContent = document.getElementById(`${pestana}-tab-content`);
     const tabButton = document.getElementById(`tab-${pestana === 'registroUsuario' ? 'registro' : 'login'}`);
 
-    if (tabContent) tabContent.classList.remove('oculto');
+    if (tabContent) {
+    tabContent.classList.remove('oculto');
+    tabContent.classList.add('active');  // <-- AGREGAR ESTA LÍNEA
+    }
     if (tabButton) tabButton.classList.add('active');
     
     // Limpiar mensajes de error
